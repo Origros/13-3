@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>טופס זמני - sessionStorage</title>
+    <link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 טופס זמני</h1>
+        </header>
+
+        <div class="form-container">
+            <form id="myForm">
+                <div class="form-group">
+                    <label for="name">👤 שם מלא:</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        placeholder="הכנס את שמך המלא"
+                        oninput="saveDraft()"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">📧 אימייל:</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="example@email.com"
+                        oninput="saveDraft()"
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-reset" onclick="resetDraft()">
+                        🗑️ איפוס טיוטה
+                    </button>
+                    <button type="submit" class="btn btn-submit">
+                        ✅ שלח טופס
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="status-box">
+            <h3>📊 סטטוס הטיוטה</h3>
+            <div class="status-content">
+                <div class="status-item">
+                    <span class="status-label">סטטוס:</span>
+                    <span class="status-value" id="statusValue">לא נשמר</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">שם:</span>
+                    <span class="status-value" id="savedName">-</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">אימייל:</span>
+                    <span class="status-value" id="savedEmail">-</span>
+                </div>
+            </div>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>
